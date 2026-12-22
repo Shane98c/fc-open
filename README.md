@@ -1,7 +1,8 @@
 # fc-open
 
-Open databases behind [Flyover Country](https://flyovercountry.app), published under the
-[Open Database License (ODbL) 1.0](LICENSE). The files are attached to this repo's
+Open databases behind [Flyover Country](https://flyovercountry.app). All are published under
+the [Open Database License (ODbL) 1.0](LICENSE) except the mountain ranges, which are under
+[CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). The files are attached to this repo's
 [releases](../../releases), one release per dataset version.
 
 ## Route paths
@@ -43,7 +44,7 @@ Wikimedia Commons files under their own licenses.
 
 ## Landscape shapes
 
-`landscape_shapes.parquet`: outlines of 20,456 wide natural places matched to their Wikipedia
+`landscape_shapes.parquet`: outlines of 20,546 wide natural places matched to their Wikipedia
 articles, with GeoParquet geometry: parks, reserves and forests, islands, lakes and bays not
 in Waterbodies, glaciers, reefs, and landforms such as mountains, valleys and craters. Each
 is at least 2 km across. Outlines are simplified to about 100 m, some more coarsely, and
@@ -53,17 +54,45 @@ very small pieces are dropped.
 |---|---|
 | `page_id`, `wiki_title`, `wiki_url` | The English Wikipedia article |
 | `kind` | Park, forest, isle, waterbody, bay, glacier, mountain and so on |
-| `osm_source` | The OpenStreetMap object, or objects, the outline comes from |
+| `source` | Where the outline comes from: `osm`, `physiographic`, `marine_regions`, `geography_regions` or `ecoregions` |
+| `osm_source` | The OpenStreetMap object, or objects, the outline comes from. Empty for the other sources |
 | `rep_lon`, `rep_lat` | A point inside the outline |
 | `extent_km`, `area_km2`, `pieces` | Width, area and number of separate parts |
 | `simplify_deg` | How far the outline was simplified, in degrees |
 
-Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, for
+20,456 places. The other 90 have no outline in OpenStreetMap and use:
+
+- `physiographic` (37): Fenneman and Johnson 1946, US Geological Survey, and Bostock 1970,
+  which contains information licensed under the
+  [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada)
+- `marine_regions` (35) and `geography_regions` (14): [Natural Earth](https://www.naturalearthdata.com), public domain
+- `ecoregions` (4): [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com), CC BY 4.0
+
 Article titles and short descriptions are from English Wikipedia (CC BY-SA 4.0), identifiers
 from Wikidata (CC0), and image links point to Wikimedia Commons files under their own
 licenses.
 
+## Mountain ranges
+
+`mountain_ranges.parquet`: outlines of 1,423 mountain ranges matched to their Wikipedia
+articles, with the same columns as the landscape shapes. `source` is `gmba` on every row.
+
+Adapted from the [GMBA Mountain Inventory v2](https://www.earthenv.org/mountains), and
+licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). Changes from the original: ranges were
+matched to articles, outlines were simplified to about 400 m, and very small
+pieces were dropped. Please cite the inventory:
+
+> Snethlage, M.A., Geschke, J., Spehn, E.M., Ranipeta, A., Yoccoz, N.G., Körner, Ch., Jetz, W.,
+> Fischer, M. & Urbach, D. GMBA Mountain Inventory v2. GMBA-EarthEnv (2022).
+> [doi:10.48601/earthenv-t9k2-1407](https://doi.org/10.48601/earthenv-t9k2-1407)
+
+GMBA divides all rugged ground into units, so an outline can take in lower country around its
+range. Outlines more than twice as wide as the length given by the article or Wikidata were
+left out. Most ranges have no such length to check against.
+
 ## License
 
-The databases are licensed under the [ODbL 1.0](LICENSE). Individual contents keep the
+`mountain_ranges.parquet` is licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0), and the
+other databases under the [ODbL 1.0](LICENSE). Individual contents keep the
 licenses named above.
