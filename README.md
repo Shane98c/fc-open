@@ -41,6 +41,28 @@ draws no shape (`geometry_source = 'ne'`). Article titles and short descriptions
 English Wikipedia (CC BY-SA 4.0), identifiers from Wikidata (CC0), and image links point to
 Wikimedia Commons files under their own licenses.
 
+## Landscape shapes
+
+`landscape_shapes.parquet`: outlines of 20,456 wide natural places matched to their Wikipedia
+articles, with GeoParquet geometry: parks, reserves and forests, islands, lakes and bays not
+in Waterbodies, glaciers, reefs, and landforms such as mountains, valleys and craters. Each
+is at least 2 km across. Outlines are simplified to about 100 m, some more coarsely, and
+very small pieces are dropped.
+
+| Column | Meaning |
+|---|---|
+| `page_id`, `wiki_title`, `wiki_url` | The English Wikipedia article |
+| `kind` | Park, forest, isle, waterbody, bay, glacier, mountain and so on |
+| `osm_source` | The OpenStreetMap object, or objects, the outline comes from |
+| `rep_lon`, `rep_lat` | A point inside the outline |
+| `extent_km`, `area_km2`, `pieces` | Width, area and number of separate parts |
+| `simplify_deg` | How far the outline was simplified, in degrees |
+
+Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+Article titles and short descriptions are from English Wikipedia (CC BY-SA 4.0), identifiers
+from Wikidata (CC0), and image links point to Wikimedia Commons files under their own
+licenses.
+
 ## License
 
 The databases are licensed under the [ODbL 1.0](LICENSE). Individual contents keep the
