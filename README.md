@@ -31,6 +31,38 @@ from A (`a_lonlat`, `icao[0]`) to B (`b_lonlat`, `icao[1]`):
 | `packs_gc`, `packs_env` | Map tiles an offline save needs for each corridor |
 | `served`, `refused` | Whether the app uses the row, and why not |
 
+## Usual flights
+
+`usual_flights.parquet`: the passenger flights that usually run between two airports, seen on
+at least 2 days of a 28-day window. The 2026-12-22 release has 92,249 flights between 21,365
+airport pairs, counting each direction separately. Flyover Country uses it to suggest flight
+numbers.
+
+Contains information from [ADSB.lol](https://adsb.lol), made available under the Open
+Database License (ODbL). Built from
+[adsb-geoparquet](https://github.com/Shane98c/adsb-geoparquet), the daily flights in
+ADSB.lol's archive. These are flights as observed, not an airline schedule, and flights
+outside receiver coverage can be missing. Cargo, military and privacy-listed aircraft are
+left out.
+
+One row per airport pair, direction and flight number:
+
+| Column | Meaning |
+|---|---|
+| `from_airport`, `to_airport` | IATA codes |
+| `flight_number` | The number the flight is sold under |
+| `operator_flight_number` | For a regional flight sold under another airline's code, the number under its operator's own code. Otherwise empty |
+| `callsign` | The callsign seen most often |
+| `airline` | The airline operating the flight |
+| `departs_local` | Median departure time, in the departure airport's time zone |
+| `weekdays` | Days of the week it was seen, 1 for Monday to 7 for Sunday |
+| `days_seen`, `last_seen` | Days it was seen in the window, and the latest, by local date |
+| `window_start`, `window_end` | The window, as UTC days |
+
+Airline names are from [vrs-standing-data](https://github.com/vradarserver/standing-data)
+(CC0). US regional flights are matched to the airline that sells them with the Bureau of
+Transportation Statistics' on-time performance data (public domain).
+
 ## Waterbodies
 
 `waterbodies.parquet`: lakes, rivers, seas and bays matched to their Wikipedia articles,
