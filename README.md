@@ -8,7 +8,7 @@ the [Open Database License (ODbL) 1.0](LICENSE) except the mountain ranges, whic
 ## Route paths
 
 `route_paths.parquet`: the paths airliners fly between two airports, as a centerline and a
-band around it, for 13,470 airport pairs. Flyover Country uses the rows marked `served`.
+band around it, for more than 13,000 airport pairs. Flyover Country uses the rows marked `served`.
 
 Contains information from [ADSB.lol](https://adsb.lol), made available under the Open
 Database License (ODbL). Built from a rolling window of ADSB.lol's daily `globe_history`
