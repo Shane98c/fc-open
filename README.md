@@ -76,7 +76,7 @@ Wikimedia Commons files under their own licenses.
 
 ## Landscape shapes
 
-`landscape_shapes.parquet`: outlines of 20,546 wide natural places matched to their Wikipedia
+`landscape_shapes.parquet`: outlines of 21,228 wide natural places matched to their Wikipedia
 articles, with GeoParquet geometry: parks, reserves and forests, islands, lakes and bays not
 in Waterbodies, glaciers, reefs, and landforms such as mountains, valleys and craters. Each
 is at least 2 km across. Outlines are simplified to about 100 m, some more coarsely, and
@@ -93,13 +93,13 @@ very small pieces are dropped.
 | `simplify_deg` | How far the outline was simplified, in degrees |
 
 Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, for
-20,456 places. The other 90 have no outline in OpenStreetMap and use:
+21,134 places. The other 94 have no outline in OpenStreetMap and use:
 
-- `physiographic` (37): Fenneman and Johnson 1946, US Geological Survey, and Bostock 1970,
+- `physiographic` (38): Fenneman and Johnson 1946, US Geological Survey, and Bostock 1970,
   which contains information licensed under the
   [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada)
-- `marine_regions` (35) and `geography_regions` (14): [Natural Earth](https://www.naturalearthdata.com), public domain
-- `ecoregions` (4): [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com), CC BY 4.0
+- `marine_regions` (35) and `geography_regions` (16): [Natural Earth](https://www.naturalearthdata.com), public domain
+- `ecoregions` (5): [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com), CC BY 4.0
 
 Article titles and short descriptions are from English Wikipedia (CC BY-SA 4.0), identifiers
 from Wikidata (CC0), and image links point to Wikimedia Commons files under their own
@@ -107,7 +107,7 @@ licenses.
 
 ## Mountain ranges
 
-`mountain_ranges.parquet`: outlines of 1,423 mountain ranges matched to their Wikipedia
+`mountain_ranges.parquet`: outlines of 1,432 mountain ranges matched to their Wikipedia
 articles, with the same columns as the landscape shapes. `source` is `gmba` on every row.
 
 Adapted from the [GMBA Mountain Inventory v2](https://www.earthenv.org/mountains), and
